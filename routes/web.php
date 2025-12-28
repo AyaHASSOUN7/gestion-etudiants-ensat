@@ -48,3 +48,18 @@ Route::middleware(['auth'])->group(function () {
 
 Route::post('/firebase-login', [FirebaseAuthController::class, 'login'])
     ->name('firebase.login');
+
+
+use Illuminate\Support\Facades\File;
+
+Route::get('/test-firebase-config', function () {
+    $path = base_path(env('FIREBASE_CREDENTIALS'));
+    
+    return response()->json([
+        'env_path_value' => env('FIREBASE_CREDENTIALS'),
+        'full_path' => $path,
+        'file_exists' => File::exists($path),
+        'is_readable' => is_readable($path),
+        'file_content_sample' => File::exists($path) ? substr(File::get($path), 0, 50) . '...' : 'Fichier introuvable'
+    ]);
+});
